@@ -1,0 +1,160 @@
+<!-- GOOGLE MAP HEADER -->
+<div class="position-relative mb-4 z-index: 0" style="height: 320px; overflow: hidden;">
+  <iframe
+    width="100%"
+    height="100%"
+    frameborder="0"
+    style="border:0;"
+    src="https://www.google.com/maps?q=<%= ERB::Util.url_encode(@flat.address) %>&output=embed"
+    allowfullscreen>
+  </iframe>
+
+  <div class="container mt-n5 z-index: 1">
+    <div class="row">
+      <div class="col-12 col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h1 class="display-6 mb-1"><%= @flat.name %></h1>
+            <p class="text-muted mb-0"><%= @flat.address %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="row g-4 mt-8">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-12 col-md-8">
+
+      <!-- Description -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h3 class="h5">A bit more about this flat...</h3>
+          <p class="mb-0"><%= @flat.description %></p>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h4 class="h5">Details</h4>
+
+          <div class="d-flex align-items-center gap-4 mt-3">
+
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-user fa-lg me-2"></i>
+              <strong><%= @flat.number_of_guests %></strong>
+              <span class="text-muted ms-2">guests</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-bed fa-lg me-2"></i>
+              <strong><%= @flat.number_of_guests %></strong>
+              <span class="text-muted ms-2">rooms</span>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-euro-sign fa-lg me-2"></i>
+              <strong><%= @flat.price_per_night %></strong>
+              <span class="text-muted ms-2">/ night</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-12 col-md-4">
+      <div class="mb-3">
+        <%= link_to "← Back to all flats", flats_path, class: "btn btn-outline-secondary" %>
+      </div>
+
+      <!-- Placeholder Booking Card (no route needed yet) -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+
+          <h5 class="mb-3">Book this place!</h5>
+
+          <!-- This form does nothing for now -->
+          <form>
+            <div class="mb-2">
+              <label class="form-label d-block">From:</label>
+              <input type="date" class="form-control" disabled>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label d-block">To:</label>
+              <input type="date" class="form-control" disabled>
+            </div>
+
+            <button class="btn btn-success w-100" disabled>
+              Book
+            </button>
+
+            <p class="text-muted text-center small mt-2">
+              Booking system not implemented yet.
+            </p>
+          </form>
+
+        </div>
+      </div>
+
+
+      <!-- Price Summary -->
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Price per night</h6>
+          <div class="fs-4 fw-bold">
+            <i class="fa-solid fa-euro-sign"></i>
+            <%= @flat.price_per_night %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="mb-3">Share</h6>
+
+          <div class="d-flex gap-2">
+
+            <a class="btn btn-light border" href="#">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a class="btn btn-light border" href="#">
+              <i class="fab fa-twitter"></i>
+            </a>
+
+            <a class="btn btn-light border" href="#">
+              <i class="fab fa-pinterest-p"></i>
+            </a>
+
+            <a class="btn btn-light border"
+               href="mailto:?subject=<%= ERB::Util.url_encode(@flat.name) %>&body=<%= ERB::Util.url_encode(flat_url(@flat)) %>">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- MAP CARD LIFT STYLE -->
+<style>
+  .mt-n5 { margin-top: -5rem !important; }
+</style>
